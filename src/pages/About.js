@@ -1,10 +1,9 @@
-import AboutHero from "../components/AboutHero";
-import AboutSec2 from "../components/AboutSec2";
-import AboutSec3 from "../components/AboutSec3";
-import AboutSec4 from "../components/AboutSec4";
-import AboutSec5 from "../components/AboutSec5";
-import AboutSec6 from "../components/AboutSec6";
-import Footer from "../components/Footer";
+import AboutHero from "../components/AboutSections/AboutHero";
+import AboutSec2 from "../components/AboutSections/AboutSec2";
+import AboutSec3 from "../components/AboutSections/AboutSec3";
+import AboutSec4 from "../components/AboutSections/AboutSec4";
+import AboutSec5 from "../components/AboutSections/AboutSec5";
+import Footer from "../components/Shared/Footer";
 
 export default function About() {
   return (
@@ -14,7 +13,6 @@ export default function About() {
       <AboutSec3 />
       <AboutSec4 />
       <AboutSec5 />
-      <AboutSec6 />
       <Footer />
     </>
   );

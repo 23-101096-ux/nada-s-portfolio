@@ -1,12 +1,12 @@
 import { useState } from "react";
-import Hero from "../components/Hero1";
-import HomeHero from "../components/Homehero";
-import HomeSec2 from "../components/Homesec2";
-import HomeSec3 from "../components/Homesec3";
-import HomeSec4 from "../components/Homesec4";
+import Hero from "../components/HomeSections/Hero1";
+import HomeHero from "../components/HomeSections/Homehero";
+import HomeSec2 from "../components/HomeSections/Homesec2";
+import HomeSec3 from "../components/HomeSections/Homesec3";
+import HomeSec4 from "../components/HomeSections/Homesec4";
 
 import "./home.css";
-import Footer from "../components/Footer";
+import Footer from "../components/Shared/Footer";
 
 export default function Home() {
   const [play, setPlay] = useState(false); // starts the hero animation
@@ -15,6 +15,7 @@ export default function Home() {
     <main className="home">
       <HomeHero onReveal={() => setPlay(true)}>
         <Hero play={play} />
+
       </HomeHero>
 
       <HomeSec2 />
@@ -22,7 +23,6 @@ export default function Home() {
       <HomeSec3 />
 
       <HomeSec4 />
-
 
       <Footer />
     </main>

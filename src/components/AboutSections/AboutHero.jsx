@@ -14,7 +14,7 @@ import "./AboutHero.css";
 
 let PICTURE = null;
 try {
-  const ctx = require.context("../assets", false, /about.*\.(png|jpe?g|webp|avif|svg)$/i);
+  const ctx = require.context("../../assets", false, /about.*\.(png|jpe?g|webp|avif|svg)$/i);
   const key = ctx.keys()[0];
   if (key) PICTURE = ctx(key);
 } catch (e) {

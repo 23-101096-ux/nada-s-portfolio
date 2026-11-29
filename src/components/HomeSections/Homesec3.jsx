@@ -10,7 +10,7 @@ import "./Homesec3.css";
   (pizzapino.png, fastlane.png, eldahan.png). Upper/lower case does not matter.
   To change what is shown, edit the PROJECTS list below, or pass `projects`.
 */
-const ctx = require.context("../assets", true, /\.(png|jpe?g|webp|avif)$/i);
+const ctx = require.context("../../assets", true, /\.(png|jpe?g|webp|avif)$/i);
 const ENTRIES = ctx.keys().map((k) => [k, ctx(k)]);
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");

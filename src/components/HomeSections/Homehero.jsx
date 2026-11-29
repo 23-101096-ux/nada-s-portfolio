@@ -18,7 +18,7 @@ import "./Homehero.css";
     If there are more tiles than images, images repeat on the far tiles.
   - Tile shape follows your images (tileAspect="auto").
 */
-const ctx = require.context("../assets/work", false, /\.(png|jpe?g|webp|avif)$/i);
+const ctx = require.context("../../assets/work", false, /\.(png|jpe?g|webp|avif)$/i);
 const SOURCES = ctx.keys().sort().map(ctx);
 
 // load + decode one image; resolves null if it is broken

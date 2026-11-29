@@ -8,7 +8,7 @@ import "./Footer.css";
 let assetBg = null;
 // ASSETS-BG-START
 try {
-  const ctx = require.context("../assets", true, /\.(png|jpe?g|webp|avif)$/i);
+  const ctx = require.context("../../assets", true, /\.(png|jpe?g|webp|avif)$/i);
   const key = ctx.keys().find((k) => /footer/i.test(k));
   if (key) {
     const m = ctx(key);

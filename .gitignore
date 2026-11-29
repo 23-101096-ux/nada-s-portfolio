@@ -22,3 +22,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .env
+
+# secrets and temporary folders
+.env
+_backup_before_reorg/
+_old_skills/

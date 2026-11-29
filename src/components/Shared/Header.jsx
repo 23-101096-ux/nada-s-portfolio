@@ -17,7 +17,7 @@ import "./Header.css";
 // logo is picked up automatically, and the build does not break if it is missing
 let LOGO = null;
 try {
-  const ctx = require.context("../assets", false, /(^|\/)logo\.(svg|png|webp|avif|jpe?g)$/i);
+  const ctx = require.context("../../assets", false, /(^|\/)logo\.(svg|png|webp|avif|jpe?g)$/i);
   const key = ctx.keys()[0];
   if (key) LOGO = ctx(key);
 } catch (e) {

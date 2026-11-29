@@ -10,7 +10,7 @@ import "./ProjectsCarousel.css";
   Images are found by file name anywhere inside src/assets (spaces / capitals do not matter).
   Edit PROJECTS below to change what shows. `href` is where the front card goes on click.
 */
-const ctx = require.context("../assets", true, /\.(png|jpe?g|webp|avif)$/i);
+const ctx = require.context("../../assets", true, /\.(png|jpe?g|webp|avif)$/i);
 const BY_NAME = {};
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 ctx.keys().forEach((k) => {

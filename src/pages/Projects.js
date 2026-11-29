@@ -1,11 +1,12 @@
-import ProjectsCarousel from "../components/ProjectsCarousel";
-import Footer from "../components/Footer";
+import ProjectsCarousel from "../components/ProjectsSections/ProjectsCarousel";
+import ProjectsGrid from "../components/ProjectsSections/ProjectsGrid";
+import Footer from "../components/Shared/Footer";
 
 export default function Projects() {
   return (
     <>
       <ProjectsCarousel />
-      {/* the next sections of the projects page go here */}
+      <ProjectsGrid />
       <Footer />
     </>
   );

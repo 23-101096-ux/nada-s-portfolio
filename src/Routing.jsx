@@ -1,9 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Header from "./components/Header";
+import Header from "./components/Shared/Header";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
-import Preloader from "./components/Preloader";
+import Contact from "./pages/Contact";
+import Preloader from "./components/Shared/Preloader";
+import Skills from "./pages/Skills";
 
 // pages that are not built yet
 const Soon = ({ name }) => (
@@ -31,8 +33,8 @@ function Routing() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Projects />} />
-        <Route path="/skills" element={<Soon name="SKILLS" />} />
-        <Route path="/contact" element={<Soon name="CONTACT" />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<Soon name="FAQ" />} />
         <Route path="/privacy" element={<Soon name="PRIVACY" />} />
         <Route path="*" element={<Soon name="404" />} />

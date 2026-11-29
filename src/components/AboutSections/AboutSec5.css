@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Jost:wght@400&display=swap");
 
 /*
   Arabic font: Jameel Noori Kasheeda.
@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: "Jameel Noori Kasheeda";
-  src: url("../assets/fonts/YOUR-KASHEEDA-FILE.ttf") format("truetype");
+  src: url("../../assets/fonts/YOUR-KASHEEDA-FILE.ttf") format("truetype");
   font-display: swap;
 }
 */
@@ -15,7 +15,7 @@
 .as5 {
   --bg: #000;
   --sage: #a9b59b;
-  --lime: #a8f03c;
+  --lime: #d6ff32;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
@@ -105,20 +105,91 @@
 .as5__social a:hover { color: var(--lime); transform: translateY(-3px); }
 .as5__social svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 
-/* ---------- bobbing half circle (bottom right) ---------- */
-.as5__half {
+/* ---------- bobbing half circle + "My skills" link (bottom right) ---------- */
+.as5__go {
   position: absolute;
   right: clamp(1.4rem, 5vw, 5rem);
   bottom: clamp(1.4rem, 6vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.8s 1.2s ease;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0.6rem 0.8rem; /* a bigger area to press */
+  margin: -0.6rem -0.8rem;
+}
+.is-in .as5__go { opacity: 1; }
+
+.as5__go-txt {
+  font-family: "Jost", "Oswald", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.66rem, 0.8vw, 0.78rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.35s ease, letter-spacing 0.5s var(--ease);
+}
+.as5__half {
+  display: block;
   width: 2rem;
   height: 1rem;
   background: var(--lime);
   border-radius: 0 0 2rem 2rem;
-  opacity: 0;
-  transition: opacity 0.8s 1.2s ease;
+  transition: width 0.5s var(--ease), height 0.5s var(--ease);
   animation: as5-bob 2.4s ease-in-out infinite;
 }
-.is-in .as5__half { opacity: 1; }
+/* hover: the half-circle opens up and the words spread out */
+.as5__go:hover .as5__half,
+.as5__go:focus-visible .as5__half { width: 3.2rem; height: 1.6rem; border-radius: 0 0 3.2rem 3.2rem; }
+.as5__go:hover .as5__go-txt,
+.as5__go:focus-visible .as5__go-txt,
+.as5__go.is-holding .as5__go-txt { color: var(--lime); letter-spacing: 0.32em; }
+/* while you hold: the half-circle stops bobbing and the lime flood (below) takes over */
+.as5__go.is-holding .as5__half { animation-play-state: paused; }
+.as5__go:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.7); outline-offset: 8px; }
+
+/* the lime that fills the screen while you hold (added to <body> by the script) */
+.as5-flood {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #d6ff32;
+  clip-path: circle(0px at 50% 50%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.as5-flood span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: fit-content;
+  opacity: 0;
+  font-size: clamp(3.4rem, 16vw, 14rem);
+  will-change: transform, opacity;
+}
+.as5-flood b {
+  font-family: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: #000;
+}
+.as5-flood svg { display: block; width: 0.95em; height: auto; margin: 0.01em -0.1em 0 0; overflow: visible; }
+.as5-flood svg path { fill: #000; }
 
 @keyframes as5-bob {
   0%, 100% { translate: 0 0; }
@@ -149,7 +220,7 @@
   /* icons go in a row at the bottom-left */
   .as5__social { flex-direction: row; left: 1.2rem; gap: 1.5rem; bottom: 1.6rem; }
   .as5__social li { transform: translateY(10px); }
-  .as5__half { right: 1.2rem; bottom: 1.6rem; }
+  .as5__go { right: 1.2rem; bottom: 1.6rem; }
 }
 
 @media (max-width: 380px) {
@@ -163,10 +234,11 @@
   .as5__text { font-size: min(8vw, 14vh, 4.4rem); }
   .as5__word--ar { font-size: 1.6em; }
   .as5__social { flex-direction: column; gap: 1rem; bottom: 1rem; left: 1rem; }
-  .as5__half { bottom: 1rem; }
+  .as5__go { bottom: 1rem; right: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .as5__word, .as5__social li { transition: none; transform: none; opacity: 1; filter: none; }
-  .as5__half { animation: none; opacity: 1; }
+  .as5__go { transition: none; opacity: 1; }
+  .as5__half { animation: none; }
 }
