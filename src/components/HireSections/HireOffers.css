@@ -1,0 +1,16 @@
+.ho { max-width: 1500px; margin: 0 auto; padding: clamp(3rem, 9vh, 6rem) var(--pad); }
+.hire .ho__title { text-align: center; margin-bottom: clamp(2rem, 6vh, 4rem); }
+.ho__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); align-items: stretch; }
+.ho__card { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.4vw, 2.2rem); background: var(--paper); color: #000; transition: opacity 0.9s ease, transform 0.5s var(--ease); }
+.is-in .ho__card:hover { transform: translateY(-6px); }
+.ho__card.is-featured { background: var(--lime); }
+.ho__name { font-weight: 600; font-size: clamp(1.2rem, 1.7vw, 1.6rem); letter-spacing: 0.02em; }
+.ho__note { margin-top: 1rem !important; font-size: 0.95rem; line-height: 1.6; color: rgba(0, 0, 0, 0.75); }
+.ho__list { margin: 1.2rem 0 1.8rem; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.92rem; }
+.ho__list li { display: flex; gap: 0.7em; }
+.ho__list li::before { content: ""; flex: none; width: 0.35rem; height: 0.35rem; margin-top: 0.55em; background: #000; border-radius: 50%; }
+.ho__price { margin-top: auto !important; font: 600 clamp(1.4rem, 2vw, 1.9rem)/1 "Oswald", Arial, sans-serif; text-transform: uppercase; }
+.ho__price small { font: 400 0.68rem/1 "Jost", Arial, sans-serif; letter-spacing: 0.18em; opacity: 0.7; }
+.ho__btn { margin-top: 1.4rem; align-self: center; }
+@media (max-width: 900px) { .ho__grid { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; } }
+@media (hover: none) { .is-in .ho__card:hover { transform: none; } }

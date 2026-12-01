@@ -1,0 +1,10 @@
+.hc { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 6rem); padding: clamp(4rem, 12vh, 8rem) var(--pad); border-top: 1px solid rgba(255, 255, 255, 0.14); background: radial-gradient(ellipse 60% 80% at 85% 40%, rgba(255, 255, 255, 0.07), transparent 70%), #000; }
+.hc__title { font-weight: 700; font-size: clamp(2.8rem, 8.4vw, 8rem); line-height: 0.98; background: linear-gradient(180deg, #fff 30%, #9a9a9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hc__title span { display: block; }
+.hc__title .hc__lime { color: var(--lime); -webkit-text-fill-color: var(--lime); }
+.hc__side { display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
+.hc__ar { width: min(26rem, 100%); color: #fff; }
+.hc__side p { font-weight: 300; line-height: 1.7; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.75); }
+.hc__btn { grid-column: 1 / -1; justify-self: start; border-radius: 4px; padding: 1.1em 1.6em; letter-spacing: 0.1em; font-weight: 500; }
+@media (max-width: 860px) { .hc { grid-template-columns: minmax(0, 1fr); } .hc__title { font-size: clamp(2.8rem, 15vw, 7rem); } .hc__btn { justify-self: stretch; text-align: center; } }
+@media (max-width: 560px) { .hc__btn { letter-spacing: 0.05em; font-size: 0.72rem; } }

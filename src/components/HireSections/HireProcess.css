@@ -1,0 +1,14 @@
+.hp { max-width: 1500px; margin: 0 auto; padding: clamp(3rem, 9vh, 6rem) var(--pad); }
+.hp__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.hp__faq { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom: 0.3em; transition: color 0.3s ease, border-color 0.3s ease; }
+.hp__faq span { display: inline-block; transition: transform 0.4s var(--ease); }
+.hp__faq:hover { color: var(--lime); border-color: var(--lime); }
+.hp__faq:hover span { transform: translateX(5px); }
+.hp__list { margin: clamp(1.8rem, 5vh, 3rem) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+.hp__step { padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.hp__no { display: block; font: 600 clamp(2.6rem, 5vw, 4.6rem)/1 "Oswald", Arial, sans-serif; color: transparent; -webkit-text-stroke: 1px var(--lime); transition: color 0.4s ease; }
+.hp__step:hover .hp__no { color: var(--lime); }
+.hp__step h3 { margin-top: 1.2rem; font-weight: 500; font-size: clamp(1.15rem, 1.6vw, 1.5rem); letter-spacing: 0.02em; }
+.hp__step p { margin-top: 0.5rem !important; font-weight: 300; font-size: 0.95rem; line-height: 1.6; color: rgba(255, 255, 255, 0.62); max-width: 18rem; }
+@media (max-width: 900px) { .hp__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.2rem; } }
+@media (max-width: 520px) { .hp__list { grid-template-columns: minmax(0, 1fr); } }

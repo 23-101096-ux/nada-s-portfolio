@@ -1,0 +1,2 @@
+.thh { width: min(1300px, 130vw, calc(42svh * 1000 / 520)); aspect-ratio: 1000 / 520; flex: none; }
+.thh canvas { display: block; width: 100%; height: 100%; }

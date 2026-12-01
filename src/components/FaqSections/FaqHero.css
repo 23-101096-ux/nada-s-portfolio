@@ -1,0 +1,7 @@
+.fh { position: relative; max-width: 1500px; margin: 0 auto; padding: clamp(7rem, 16vh, 10rem) var(--pad) clamp(2rem, 6vh, 4rem); }
+.fh__eyebrow { font-size: clamp(0.7rem, 0.85vw, 0.82rem); font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase; color: var(--lime); }
+.fh__title { position: relative; margin-top: 1.4rem !important; font-weight: 700; font-size: clamp(3.4rem, 13vw, 13rem); line-height: 0.9; letter-spacing: -0.01em; }
+.fh__title > span { display: block; }
+.fh__title b { color: var(--lime); font-weight: 700; }
+.fh__ar { position: absolute; right: 0; top: 0.02em; width: 1.9em; max-width: 48%; height: auto; color: var(--lime); transform: rotate(-4deg); pointer-events: none; }
+@media (max-width: 700px) { .fh__title { font-size: clamp(3rem, 16vw, 7rem); } .fh__ar { width: 1.6em; max-width: 50%; top: 0; } }

@@ -1,0 +1,13 @@
+.thm { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 clamp(1.2rem, 5vw, 6rem); margin-top: clamp(0.8rem, 3vh, 2rem); animation: thm-in 1.2s 1.2s var(--ease) both; }
+.thm__title { position: relative; margin: 0 0 0.62em !important; padding-bottom: 0.1em; font: 700 clamp(2.8rem, 7vw, 5.5rem)/1 "Oswald", "Arial Narrow", Impact, sans-serif; text-transform: uppercase; }
+.thm__ar { position: absolute; left: 50%; top: 70%; width: 1.5em; color: var(--lime); transform: translateX(-42%) rotate(-3deg); pointer-events: none; }
+.thm__text { max-width: 40rem; margin-top: 0.4rem !important; font-weight: 300; font-size: clamp(0.95rem, 1.2vw, 1.1rem); line-height: 1.7; color: rgba(255, 255, 255, 0.72); }
+.thm__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.6rem; }
+.thm__btn { position: relative; isolation: isolate; overflow: hidden; padding: 0.95em 1.9em; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; color: #fff; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.4s ease, border-color 0.4s ease; }
+.thm__btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lime); transform: translateY(101%); transition: transform 0.5s var(--ease); }
+.thm__btn:hover, .thm__btn:focus-visible { color: #000; border-color: var(--lime); }
+.thm__btn:hover::before, .thm__btn:focus-visible::before { transform: none; }
+.thm__btn--solid { background: var(--lime); border-color: var(--lime); color: #000; }
+.thm__btn--solid::before { background: #fff; }
+@keyframes thm-in { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .thm { animation: none; } }

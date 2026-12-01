@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap");
+
+/* shared by every FAQ section */
+.faq {
+  --lime: #d6ff32;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(1.2rem, 5vw, 6rem);
+  background: #000;
+  color: #fff;
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+.faq *, .faq *::before, .faq *::after { box-sizing: border-box; }
+.faq h1, .faq h2, .faq h3 { margin: 0; font-family: "Oswald", "Arial Narrow", Impact, sans-serif; text-transform: uppercase; }
+.faq p { margin: 0; }
+
+.fq-reveal { opacity: 0; transform: translateY(1.6rem); transition: opacity 0.9s ease, transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.is-in .fq-reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .fq-reveal { opacity: 1; transform: none; transition: none; } }

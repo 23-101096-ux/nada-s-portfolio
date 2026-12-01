@@ -9,7 +9,7 @@ import "./SkillSec2.css";
   and its tools slide in. Edit the list below.
 */
 const TOOLKIT = [
-  { name: ["Design &", "Prototyping"], tools: ["Figma", "Adobe XD"] },
+  { name: ["Design &", "Prototyping"], tools: ["Figma"] },
   { name: ["Front-end", "Environment"], tools: ["Visual Studio Code", "Chrome DevTools"] },
   { name: ["Creative", "Development"], tools: ["HTML / CSS", "React", "TypeScript"] },
   { name: ["Visual", "Design"], tools: ["Adobe Photoshop", "Adobe Illustrator"] },

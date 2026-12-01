@@ -7,6 +7,9 @@ import Contact from "./pages/Contact";
 import Preloader from "./components/Shared/Preloader";
 import Skills from "./pages/Skills";
 import Gallery from "./pages/Gallery";
+import Hire from "./pages/Hire";
+import Faq from "./pages/Faq";
+import Thanks from "./pages/Thanks";
 
 // pages that are not built yet
 const Soon = ({ name }) => (
@@ -37,8 +40,10 @@ function Routing() {
         <Route path="/skills" element={<Skills />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/faq" element={<Soon name="FAQ" />} />
+        <Route path="/faq" element={<Faq />} />
         <Route path="/privacy" element={<Soon name="PRIVACY" />} />
+        <Route path="/hire" element={<Hire />} />
+        <Route path="/thanks" element={<Thanks />} />
         <Route path="*" element={<Soon name="404" />} />
       </Routes>
     </BrowserRouter>

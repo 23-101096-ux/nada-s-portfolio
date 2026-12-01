@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap");
+
+.thx {
+  --lime: #d6ff32;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(4.5rem, 9vh, 6rem) 0 clamp(2rem, 5vh, 3.5rem);
+  background: #000; color: #fff;
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+.thx *, .thx *::before, .thx *::after { box-sizing: border-box; }
+.thx h1, .thx p { margin: 0; }
