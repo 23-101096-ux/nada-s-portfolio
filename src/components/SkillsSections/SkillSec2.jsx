@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import useInView from "../Shared/useInView";
+import { supabase } from "../../supabaseClient";
 import "./SkillSec2.css";
 
 /*
@@ -14,7 +16,38 @@ const TOOLKIT = [
   { name: ["3D", "Practice"], tools: ["Blender", "Materials", "Lighting", "Rendering"] },
 ];
 
-export default function SkillSec2({ rows = TOOLKIT, label = "Toolkit", note = "What I open every day, and what I do with it." }) {
+/* turns the `tools` table (name, category, category_order, sort_order) into rows */
+function groupTools(data) {
+  const map = new Map();
+  data.forEach((t) => {
+    if (!t.category) return;
+    if (!map.has(t.category)) map.set(t.category, { order: t.category_order ?? 99, name: t.category, tools: [] });
+    map.get(t.category).tools.push(t);
+  });
+  return [...map.values()]
+    .sort((a, b) => a.order - b.order)
+    .map((g) => {
+      const w = g.name.split(" ");
+      const mid = Math.ceil(w.length / 2);
+      return {
+        name: w.length > 1 ? [w.slice(0, mid).join(" "), w.slice(mid).join(" ")] : [g.name],
+        tools: g.tools.sort((a, b) => (a.sort_order ?? 99) - (b.sort_order ?? 99)).map((t) => t.name),
+      };
+    });
+}
+
+export default function SkillSec2({ rows: rowsProp, label = "Toolkit", note = "What I open every day, and what I do with it." }) {
+  const [rows, setRows] = useState(rowsProp || TOOLKIT);
+  useEffect(() => {
+    if (rowsProp) return;
+    let off = false;
+    supabase.from("tools").select("name,category,category_order,sort_order").then(({ data, error }) => {
+      if (off || error || !data) return;
+      const g = groupTools(data);
+      if (g.length) setRows(g);
+    });
+    return () => { off = true; };
+  }, [rowsProp]);
   const [ref, inView] = useInView({ threshold: 0.15 });
   return (
     <section className={`skt ${inView ? "is-in" : ""}`} ref={ref}>

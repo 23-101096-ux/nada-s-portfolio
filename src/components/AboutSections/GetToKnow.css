@@ -141,7 +141,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .gk {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
     gap: 1.8rem;

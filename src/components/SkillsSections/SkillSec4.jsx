@@ -6,13 +6,13 @@ import "./SkillSec4.css";
 /*
   SKILLS — LAST SECTION
   A big sentence rises word by word, and a round button (leans toward the mouse,
-  fills lime on hover) takes you to the projects.
+  fills lime on hover) takes you to the gallery.
 */
 export default function SkillSec4({
   eyebrow = "From skills to work",
   lines = ["SEE HOW THE", "SKILLS BECOME", "PROJECTS."],
-  to = "/projects",
-  ring = "EXPLORE ALL PROJECTS · ",
+  to = "/gallery",
+  ring = "EXPLORE THE GALLERY · ",
 }) {
   const [ref, inView] = useInView({ threshold: 0.3 });
   const btn = useRef(null);
@@ -49,7 +49,7 @@ export default function SkillSec4({
           className="skc__btn"
           onPointerMove={lean}
           onPointerLeave={reset}
-          aria-label="Explore all projects"
+          aria-label="Explore the gallery"
         >
           <svg className="skc__ring" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="skc-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>

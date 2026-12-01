@@ -173,7 +173,7 @@
 /* tablets / phones: stack label, title, text */
 @media (max-width: 640px) {
   .as4 { padding-inline: 1.1rem; }
-  .as4__row { grid-template-columns: 1fr; gap: 0.55rem; padding: 1.5rem 0; }
+  .as4__row { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; padding: 1.5rem 0; }
   .as4__text { grid-column: auto; }
   .as4__title { font-size: clamp(1.25rem, 6vw, 1.6rem); }
   .as4__text { font-size: 0.92rem; }

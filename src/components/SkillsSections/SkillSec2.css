@@ -4,8 +4,8 @@
   --lime: #d6ff32;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: clamp(2rem, 6vw, 7rem);
-  max-width: 1500px; margin: 0 auto;
-  padding: clamp(3rem, 9vh, 6rem) clamp(1.2rem, 4vw, 4.5rem);
+  max-width: none; margin: 0;
+  padding: clamp(3rem, 9vh, 6rem) max(clamp(1.2rem, 4vw, 4.5rem), calc((100% - 1500px) / 2));
   background: #000; color: #fff; font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
 }
 .skt__head { position: sticky; top: 7rem; align-self: start; }
@@ -45,7 +45,7 @@
 .skt__row:hover .skt__arrow, .skt__row:focus-visible .skt__arrow { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
-  .skt { grid-template-columns: 1fr; gap: 2rem; }
+  .skt { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .skt__head { position: static; }
 }
 @media (max-width: 560px) {

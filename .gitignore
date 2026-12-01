@@ -27,3 +27,5 @@ yarn-error.log*
 .env
 _backup_before_reorg/
 _old_skills/
+_audit_src.tgz
+_audit/

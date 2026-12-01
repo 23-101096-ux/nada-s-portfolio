@@ -226,7 +226,7 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  .ct__body { grid-template-columns: 1fr; gap: 0.5rem; }
+  .ct__body { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .ct__form { max-width: none; }
   .ct__ar { transform: translateX(4%); }
   .ct__globe { width: min(100%, 30rem); margin-top: 0.5rem; }

@@ -99,7 +99,7 @@
 @media (max-width: 560px) {
   .as3 { padding-inline: 1.1rem; }
   .as3__heading { font-size: 12.6vw; }
-  .as3__grid { grid-template-columns: 1fr; row-gap: 0; }
+  .as3__grid { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .as3__col,
   .as3__col:nth-child(even) {
     padding: 1.6rem 0;

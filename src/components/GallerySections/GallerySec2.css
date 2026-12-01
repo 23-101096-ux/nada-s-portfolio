@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap");
+
+.gl2 {
+  --lime: #d6ff32;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  background: #000;
+  color: #fff;
+  font-family: "Jost", Arial, sans-serif;
+  overflow: hidden;
+}
+.gl2__stage {
+  position: relative;
+  height: clamp(28rem, 86vh, 58rem);
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+  /* the edges melt into the black */
+  -webkit-mask-image: radial-gradient(ellipse 68% 54% at 50% 50%, #000 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 54% at 50% 50%, #000 48%, transparent 100%);
+}
+.gl2__plane {
+  position: absolute; left: 50%; top: 50%;
+  width: 100%;
+  display: flex; flex-direction: column; gap: var(--gap);
+  transform: translate(-50%, -50%) rotateX(16deg) rotateY(-15deg) rotateZ(-5deg);
+  transform-style: preserve-3d;
+}
+.gl2__row { position: relative; height: var(--h); opacity: 0; transform: translateY(3rem); transition: opacity 1s ease, transform 1.3s var(--ease); transition-delay: calc(var(--r) * 110ms); }
+.is-in .gl2__row { opacity: 1; transform: none; }
+.gl2__track { position: absolute; left: 0; top: 0; display: flex; gap: var(--gap); will-change: transform; }
+
+.gl2__tile {
+  position: relative; flex: none; padding: 0; margin: 0;
+  border: 0; border-radius: clamp(6px, 0.8vw, 12px); overflow: hidden; background: #111; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: transform 0.6s var(--ease), filter 0.5s ease, box-shadow 0.5s ease;
+}
+.gl2__tile img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.gl2__tile:focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+.gl2__plane.is-hover .gl2__tile { filter: brightness(0.5) saturate(0.7); }
+.gl2__plane.is-hover .gl2__tile:hover, .gl2__plane.is-hover .gl2__tile:focus-visible {
+  filter: none; transform: translateZ(55px) scale(1.07); z-index: 3;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(214, 255, 50, 0.7);
+}
+
+/* ---- lightbox ---- */
+.gl2__lb { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: rgba(0, 0, 0, 0.93); animation: gl2-fade 0.35s ease both; cursor: zoom-out; }
+.gl2__lb img { max-width: min(92vw, 1200px); max-height: 88vh; width: auto; height: auto; object-fit: contain; border-radius: 6px; cursor: default; animation: gl2-pop 0.5s var(--ease) both; }
+.gl2__x, .gl2__nav { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent; color: #fff; font-size: 1.3rem; cursor: pointer; transition: background .3s ease, color .3s ease, border-color .3s ease; }
+.gl2__x { top: 1.2rem; right: 1.2rem; font-size: 1.7rem; line-height: 1; }
+.gl2__nav { top: 50%; transform: translateY(-50%); }
+.gl2__nav--l { left: clamp(.8rem, 3vw, 2.4rem); }
+.gl2__nav--r { right: clamp(.8rem, 3vw, 2.4rem); }
+.gl2__x:hover, .gl2__nav:hover, .gl2__x:focus-visible, .gl2__nav:focus-visible { background: var(--lime); color: #000; border-color: var(--lime); outline: none; }
+.gl2__count { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); margin: 0; font-weight: 300; font-size: .75rem; letter-spacing: .3em; color: rgba(255,255,255,.6); }
+@keyframes gl2-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gl2-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+  .gl2__stage { height: clamp(24rem, 70vh, 40rem); }
+  .gl2__plane { transform: translate(-50%, -50%) rotateX(14deg) rotateY(-12deg) rotateZ(-5deg); }
+  .gl2__nav { top: auto; bottom: 1rem; transform: none; }
+  .gl2__nav--l { left: 1rem; } .gl2__nav--r { right: 1rem; }
+}
+@media (hover: none) { .gl2__plane.is-hover .gl2__tile { filter: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gl2__row { transition: none; opacity: 1; transform: none; }
+  .gl2__tile { transition: none; }
+}

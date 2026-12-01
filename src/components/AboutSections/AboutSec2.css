@@ -108,7 +108,7 @@
 /* tablets & phones: statement on top, copy below */
 @media (max-width: 860px) {
   .as2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: clamp(2rem, 6vh, 3.2rem);
     padding: 0.5rem clamp(1.2rem, 5vw, 6rem) clamp(3rem, 8vh, 5rem);
