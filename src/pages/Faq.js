@@ -1,6 +1,5 @@
 import FaqHero from "../components/FaqSections/FaqHero";
 import FaqList from "../components/FaqSections/FaqList";
-import FaqCta from "../components/FaqSections/FaqCta";
 import Footer from "../components/Shared/Footer";
 import "../components/FaqSections/Faq.css";
 
@@ -14,7 +13,6 @@ export default function Faq() {
     <main className="faq">
       <FaqHero />
       <FaqList />
-      <FaqCta />
       <Footer />
     </main>
   );

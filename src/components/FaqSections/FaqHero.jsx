@@ -1,17 +1,24 @@
-import useInView from "../Shared/useInView";
-import { Q_VIEW, Q_PATH } from "./arabic";
+import monitor from "../../assets/faq-monitor.png";
+import Stair from "./Stair";
 import "./FaqHero.css";
 
-export default function FaqHero({ count }) {
-  const [ref, inView] = useInView({ threshold: 0.1 });
+/*
+  FAQ hero: the big "FAQ" title with one line under it on the left, the retro monitor on the right.
+  The monitor picture is  src/assets/faq-monitor.png  (replace the file to change it).
+*/
+export default function FaqHero({
+  title = "FAQ",
+  text = "Quick answers to common questions about my work and how we can collaborate.",
+}) {
   return (
-    <section className={`fh ${inView ? "is-in" : ""}`} ref={ref}>
-      <p className="fh__eyebrow fq-reveal">Everything people usually ask me</p>
-      <h1 className="fh__title fq-reveal" style={{ "--i": 1 }}>
-        <span>Got</span>
-        <span>questions<b>?</b></span>
-        <svg className="fh__ar" viewBox={Q_VIEW} role="img" aria-label="أسئلة"><path d={Q_PATH} fill="currentColor" /></svg>
-      </h1>
+    <section className="fh">
+      <div className="fh__text">
+        <Stair as="h1" className="fh__title" duration={1300}>{title}</Stair>
+        <Stair as="p" className="fh__sub" delay={200}>{text}</Stair>
+      </div>
+      <Stair className="fh__shot" delay={150} duration={1500}>
+        <img className="fh__img" src={monitor} alt="A retro monitor showing a question mark" draggable="false" />
+      </Stair>
     </section>
   );
 }

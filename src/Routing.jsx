@@ -10,6 +10,7 @@ import Gallery from "./pages/Gallery";
 import Hire from "./pages/Hire";
 import Faq from "./pages/Faq";
 import Thanks from "./pages/Thanks";
+import ProjectDetailPage from "./pages/ProjectDetail";
 
 // pages that are not built yet
 const Soon = ({ name }) => (
@@ -37,6 +38,7 @@ function Routing() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />

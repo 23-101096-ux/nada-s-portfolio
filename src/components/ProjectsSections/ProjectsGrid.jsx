@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "../../supabaseClient";
 import "./ProjectsGrid.css";
 
@@ -87,15 +88,11 @@ function Card({ p, i }) {
     return () => io.disconnect();
   }, []);
 
-  const has = !!p.project_url;
   return (
-    <a
+    <Link
       ref={ref}
       className={`pg__card ${seen ? "is-in" : ""}`}
-      href={has ? p.project_url : "#"}
-      target={has ? "_blank" : undefined}
-      rel="noopener noreferrer"
-      onClick={(e) => !has && e.preventDefault()}
+      to={`/projects/${p.id}`}
       style={{ "--d": `${(i % 4) * 80}ms` }}
       draggable="false"
     >
@@ -119,7 +116,7 @@ function Card({ p, i }) {
       <svg className="pg__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
         <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-    </a>
+    </Link>
   );
 }
 

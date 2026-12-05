@@ -1,17 +1,16 @@
 import { useEffect, useState, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
+import SideNav from "./SideNav";
 import "./Header.css";
 
 /*
   HEADER  (fixed, tiny)
   - Logo on the left (src/assets/logo.svg). Click it = back to Home.
-  - Two small buttons on the right: Projects and Contact. Nothing else.
+  - Two small buttons on the right: Projects and Contact. To change them, edit DEFAULT_ITEMS.
   - Transparent over the hero, turns into a soft blurred bar after you scroll.
-  - Always stays on screen. Same size on phones (no burger menu needed).
-
-  About / Skills / FAQ / Privacy are not in the header any more:
-  they are reached from the story sections of the Home page and from the footer.
-  To change the buttons, edit DEFAULT_ITEMS.
+  - The full menu of the website is the side bar on the right edge: see SideNav.jsx
+    (to change the pages in the menu, edit PAGES there).
+  - This file also scrolls to the top when you open a new page.
 */
 
 // logo is picked up automatically, and the build does not break if it is missing
@@ -79,6 +78,7 @@ export default function Header({ items = DEFAULT_ITEMS, logo = LOGO, brand = "AT
   };
 
   return (
+    <>
     <header className={`hdr ${scrolled ? "is-scrolled" : ""}`}>
       <div className="hdr__bar">
         <Link className="hdr__logo" to="/" onClick={(e) => go(e, "/")} aria-label="Home">
@@ -100,5 +100,8 @@ export default function Header({ items = DEFAULT_ITEMS, logo = LOGO, brand = "AT
         </nav>
       </div>
     </header>
+    {/* the menu of the whole website: a bar that hides on the right edge (see SideNav.jsx) */}
+    <SideNav />
+    </>
   );
 }
