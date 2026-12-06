@@ -35,7 +35,7 @@ const TIMING = [
   [2.3, 0.8],
 ];
 
-export default function Preloader({ minTime = 4200, once = false, onDone }) {
+export default function Preloader({ minTime = 4200, once = false, onDone, ready }) {
   const [skip] = useState(() => {
     if (!once) return false;
     try {
@@ -45,6 +45,14 @@ export default function Preloader({ minTime = 4200, once = false, onDone }) {
     }
   });
   const [phase, setPhase] = useState(skip ? "gone" : "run"); // run → leave → out → gone
+  // ready (optional): when given, the preloader waits for this instead of the window "load" event
+  const readyRef = useRef(ready);
+  readyRef.current = ready;
+  // the site-wide preloader tells other pages that it is still running
+  if (ready === undefined && typeof window !== "undefined" && window.__plRunning === undefined) window.__plRunning = !skip;
+  useEffect(() => {
+    if (ready === undefined && phase === "gone") window.__plRunning = false;
+  }, [ready, phase]);
   const [count, setCount] = useState(0);
   const loaded = useRef(document.readyState === "complete");
 
@@ -69,9 +77,10 @@ export default function Preloader({ minTime = 4200, once = false, onDone }) {
       const p = Math.min(1, (now - t0) / time);
       const eased = 1 - Math.pow(1 - p, 2.2);
       // hold at 99 until the page has really loaded
-      const shown = p >= 1 && !loaded.current ? 99 : Math.round(eased * 100);
+      const isLoaded = readyRef.current === undefined ? loaded.current : !!readyRef.current;
+      const shown = p >= 1 && !isLoaded ? 99 : Math.round(eased * 100);
       setCount(shown);
-      if (p >= 1 && loaded.current && !finished) {
+      if (p >= 1 && isLoaded && !finished) {
         finished = true;
         setCount(100);
         setTimeout(() => setPhase("leave"), 350);

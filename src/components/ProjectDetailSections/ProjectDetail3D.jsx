@@ -26,13 +26,14 @@ const VIEWS = [
 ];
 const ease = (t) => t * t * (3 - 2 * t);
 
-export default function ProjectDetail3D({ p, next, themeStyle }) {
+export default function ProjectDetail3D({ p, next, themeStyle, onReady }) {
   const trackRef = useRef(null);
   const hostRef = useRef(null);
   const titleRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [pct, setPct] = useState(0);
+  useEffect(() => { if ((ready || failed) && onReady) onReady(); }, [ready, failed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [stage, setStage] = useState(0);
   const [vid, setVid] = useState(false);
 
@@ -89,7 +90,20 @@ export default function ProjectDetail3D({ p, next, themeStyle }) {
         let R = 10;
         await new Promise((res, rej) => {
           loader.load(p.model_url, (g) => {
-            g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+            const T = p.theme || {};
+            if (T.light3d) warm.color.set(T.light3d);
+            g.scene.traverse((o) => {
+              if (!o.isMesh) return;
+              o.castShadow = true; o.receiveShadow = true;
+              if (T.glass) {
+                o.material = new THREE.MeshPhysicalMaterial({
+                  color: new THREE.Color(T.glass), transmission: 1, thickness: 0.9, ior: 1.45, roughness: 0.04, metalness: 0,
+                  attenuationColor: new THREE.Color(T.glassDeep || T.glass), attenuationDistance: 1.1,
+                  specularIntensity: 1, envMapIntensity: 2.2, clearcoat: 1, clearcoatRoughness: 0.03,
+                });
+                o.castShadow = false;
+              }
+            });
             model.add(g.scene);
             const b = new THREE.Box3().setFromObject(g.scene);
             b.getCenter(center); b.getSize(size);
@@ -155,7 +169,7 @@ export default function ProjectDetail3D({ p, next, themeStyle }) {
           if (!st.down) { st.drag += st.vel; st.vel *= 0.94; }
           if (!reduce && !st.down) st.auto += dt * 0.16;
           const az = tgt.az * Math.PI / 180 + st.drag + st.auto;
-          const dist = tgt.d * R * (portrait() ? 2.5 : 1) * 1.95;
+          const dist = tgt.d * R * (portrait() ? 2.5 : 1) * 1.95 * ((p.theme && p.theme.dist) || 1);
           const k2 = st.first ? 1 : 1 - Math.pow(0.0015, dt);
           st.az += (az - st.az) * k2; st.el += (tgt.el - st.el) * k2; st.d += (dist - st.d) * k2; st.ty += (tgt.ty - st.ty) * k2;
           st.first = false;
@@ -213,7 +227,6 @@ export default function ProjectDetail3D({ p, next, themeStyle }) {
           <div className="p3__title" ref={titleRef} aria-hidden="true">{main}</div>
           <div className="p3__host" ref={hostRef} />
           {failed && p.thumbnail_url && <img className="p3__fallback" src={p.thumbnail_url} alt={p.title} />}
-          <div className={`p3__loading ${ready || failed ? "is-done" : ""}`}><span>Loading 3D model</span><b>{pct ? `${pct}%` : ""}</b><i style={{ transform: `scaleX(${(pct || 8) / 100})` }} /></div>
 
           <div className={`p3__hud ${ready || failed ? "is-on" : ""}`}>
             <Link to="/projects" className="p3__back">← All projects</Link>

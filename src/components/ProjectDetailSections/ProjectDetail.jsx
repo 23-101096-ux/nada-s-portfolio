@@ -4,6 +4,7 @@ import { supabase } from "../../supabaseClient";
 import Stair from "../FaqSections/Stair";
 import Footer from "../Shared/Footer";
 import ProjectDetail3D from "./ProjectDetail3D";
+import Preloader from "../Shared/Preloader";
 import "./ProjectDetail.css";
 
 /*
@@ -86,10 +87,15 @@ export default function ProjectDetail() {
   const [open, setOpen] = useState(false);
   const [mr, setMr] = useState(0);
   const [pg, setPg] = useState(0);
+  /* your preloader covers the page while it loads (skipped when the site-wide one is still running) */
+  const [usePl, setUsePl] = useState(() => !window.__plRunning);
+  const [plDone, setPlDone] = useState(() => !!window.__plRunning);
+  const [r3, setR3] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    setP(null); setOpen(false); setNext(null);
+    setP(null); setOpen(false); setNext(null); setR3(false);
+    { const use = !window.__plRunning; setUsePl(use); setPlDone(!use); }
     window.scrollTo(0, 0);
     (async () => {
       const { data, error } = await supabase.from("projects").select("*").eq("id", id).maybeSingle();
@@ -112,19 +118,23 @@ export default function ProjectDetail() {
 
   /* the cover starts full screen, then the page "opens": the picture slides left and the info comes in */
   useEffect(() => {
-    if (!p) return;
+    if (!p || !plDone) return;
     const t = setTimeout(() => setOpen(true), 650);
     return () => clearTimeout(t);
-  }, [p]);
+  }, [p, plDone]);
 
-  if (p === null) return <main className="pd"><p className="pd__state">Loading…</p></main>;
+  const pl = usePl ? (
+    <Preloader key={id} minTime={3400} ready={p !== null && (!p || !p.model_url || r3)} onDone={() => setPlDone(true)} />
+  ) : null;
+
+  if (p === null) return <>{pl}<main className="pd" /></>;
   if (p === false)
     return (
-      <main className="pd">
+      <>{pl}<main className="pd">
         <div className="pd__state"><div style={{ textAlign: "center" }}>
           <p>Project not found</p><br /><Link to="/projects" style={{ color: "#d6ff32" }}>← All projects</Link>
         </div></div>
-      </main>
+      </main></>
     );
 
   const pics = [p.thumbnail_url, ...(p.gallery || [])].filter(Boolean).filter((u, i, a) => a.indexOf(u) === i);
@@ -145,7 +155,7 @@ export default function ProjectDetail() {
   themeStyle["--sx"] = th.flip ? -1 : 1;
   themeStyle["--z"] = th.zoom || (th.rotate ? 1.2 : 1);
   if (p.pattern_url) themeStyle["--pat"] = `url(${p.pattern_url})`;
-  if (p.model_url) return <ProjectDetail3D p={p} next={next} themeStyle={themeStyle} />;
+  if (p.model_url) return <>{pl}<ProjectDetail3D p={p} next={next} themeStyle={themeStyle} onReady={() => setR3(true)} /></>;
   const xs = (Array.isArray(p.extras) ? p.extras : []).filter((x) => x && x.image);
   const total = 4 + xs.length;
   const pad = (n) => String(n).padStart(2, "0");
@@ -163,6 +173,8 @@ export default function ProjectDetail() {
   ].filter((m) => m[1]);
 
   return (
+    <>
+    {pl}
     <main className={`pd ${open ? "is-open" : ""} ${th.light ? "pd--lightinfo" : ""} ${th.flip || th.rotate ? "pd--flip" : ""}`} style={themeStyle}>
       <div className="pd__split">
         {pair ? (
@@ -227,6 +239,10 @@ export default function ProjectDetail() {
               <Shot key={u} src={u} alt={`${p.title} ${i + 2}`} n={i + 2} total={pics.length} />
             ))}
           </div>
+          <Stair className="pd__vwrap" duration={1300}>
+            <p className="pd__vhead">Project walkthrough</p>
+            <Video url={p.video_url} cover={pics[0]} title={p.title} />
+          </Stair>
         </div>
         )}
 
@@ -257,12 +273,7 @@ export default function ProjectDetail() {
               {objectives.length > 0 && (<div><h3>Objectives</h3><ul>{objectives.slice(0, 3).map((t, i) => (<li key={i}>{t}</li>))}</ul></div>)}
               {deliverables.length > 0 && (<div><h3>Deliverables</h3><ul>{deliverables.slice(0, 3).map((t, i) => (<li key={i}>{t}</li>))}</ul></div>)}
             </div>
-          ) : (
-            <div>
-              <p className="pd__vhead">Project walkthrough</p>
-              <Video url={p.video_url} cover={pics[0]} title={p.title} />
-            </div>
-          )}
+          ) : null}
           {Array.isArray(p.extras) && p.extras.length > 0 && (
             <div className="pd__extras">
               <h3>Also part of this project</h3>
@@ -285,14 +296,14 @@ export default function ProjectDetail() {
         <section className="pd__more">
           {objectives.length > 0 && (
             <div>
-              <Stair as="h2">Objectives<sup>({String(objectives.length).padStart(2, "0")})</sup></Stair>
-              <ol>{objectives.map((t, i) => (<Stair as="li" key={i} delay={(i % 3) * 70}>{t}</Stair>))}</ol>
+              <Stair as="h2">Objectives<sup>({String(Math.min(4, objectives.length)).padStart(2, "0")})</sup></Stair>
+              <ol>{objectives.slice(0, 4).map((t, i) => (<Stair as="li" key={i} delay={(i % 3) * 70}>{t}</Stair>))}</ol>
             </div>
           )}
           {deliverables.length > 0 && (
             <div>
-              <Stair as="h2">Deliverables<sup>({String(deliverables.length).padStart(2, "0")})</sup></Stair>
-              <ol>{deliverables.map((t, i) => (<Stair as="li" key={i} delay={(i % 3) * 70}>{t}</Stair>))}</ol>
+              <Stair as="h2">Deliverables<sup>({String(Math.min(4, deliverables.length)).padStart(2, "0")})</sup></Stair>
+              <ol>{deliverables.slice(0, 4).map((t, i) => (<Stair as="li" key={i} delay={(i % 3) * 70}>{t}</Stair>))}</ol>
             </div>
           )}
         </section>
@@ -306,5 +317,6 @@ export default function ProjectDetail() {
       )}
       <Footer />
     </main>
+    </>
   );
 }
