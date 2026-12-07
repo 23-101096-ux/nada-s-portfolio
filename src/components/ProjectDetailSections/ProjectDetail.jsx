@@ -24,12 +24,12 @@ const lines = (t) =>
   String(t || "").split("\n").map((s) => s.replace(/^[-•\s]+/, "").trim()).filter(Boolean);
 const host = (u) => { try { return new URL(u).host.replace(/^www\./, ""); } catch (e) { return u; } };
 
-function Shot({ src, alt, n, total }) {
+function Shot({ src, alt, n, total, plain }) {
   const wrap = useRef(null);
   const img = useRef(null);
   /* the picture moves a little slower than the scroll */
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (plain || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -46,7 +46,7 @@ function Shot({ src, alt, n, total }) {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <Stair className="pd__shot" duration={1300}>
+    <Stair className={`pd__shot${plain ? " pd__shot--plain" : ""}`} duration={1300}>
       <div ref={wrap} style={{ overflow: "hidden" }}>
         <img ref={img} src={src} alt={alt} loading="lazy" draggable="false" />
       </div>
@@ -157,7 +157,7 @@ export default function ProjectDetail() {
   if (p.pattern_url) themeStyle["--pat"] = `url(${p.pattern_url})`;
   if (p.model_url) return <>{pl}<ProjectDetail3D p={p} next={next} themeStyle={themeStyle} onReady={() => setR3(true)} /></>;
   const xs = (Array.isArray(p.extras) ? p.extras : []).filter((x) => x && x.image);
-  const total = 4 + xs.length;
+  const total = (has ? 4 : 3) + xs.length;
   const pad = (n) => String(n).padStart(2, "0");
   const wires = Array.isArray(p.wireframes) && p.wireframes.length ? p.wireframes : p.wireframe_url ? [p.wireframe_url] : [];
   const designs = Array.isArray(p.gallery) ? p.gallery : [];
@@ -171,6 +171,94 @@ export default function ProjectDetail() {
     ["Tools", p.tools],
     ["Website", has ? host(p.project_url) : null],
   ].filter((m) => m[1]);
+
+  /* ---------- "visual" layout: logos, posters, illustrations, game UI ---------- */
+  if (th.layout === "visual") {
+    const shots = [...xs.map((x) => x.image), ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u, i, a) => u && a.indexOf(u) === i);
+    const showTotal = shots.length;
+    return (
+      <>
+      {pl}
+      <main className={`pd pd--visual ${open ? "is-open" : ""}`} style={themeStyle}>
+        <section className="pv__hero">
+          {pics[0] && <img className="pv__bg" src={pics[0]} alt={p.title} draggable="false" />}
+          <div className="pv__shade" />
+          <Link to="/projects" className="pv__back">← All projects</Link>
+          <div className="pv__head">
+            <p className="pv__eyebrow">Case study</p>
+            <h1 className="pv__title" aria-label={p.title}>
+              {(() => {
+                let k = 0;
+                return p.title.split(" ").map((w, wi, arr) => (
+                  <span key={wi} className="pv__word">
+                    {w.split("").map((c) => (<span key={k} style={{ "--i": k++ }} aria-hidden="true">{c}</span>))}
+                    {wi < arr.length - 1 ? " " : ""}
+                  </span>
+                ));
+              })()}
+            </h1>
+          </div>
+          <span className="pv__scroll">Scroll<i /></span>
+        </section>
+
+        <section className="pv__info">
+          <Stair className="pv__lead" duration={1200}>
+            <p>{p.description}</p>
+            {has && (
+              <a className="pv__cta" href={p.project_url} target="_blank" rel="noopener noreferrer">
+                <span>Visit live website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </a>
+            )}
+          </Stair>
+          <Stair className="pv__meta" duration={1200} delay={120}>
+            {meta.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
+          </Stair>
+        </section>
+
+        {shots.length > 0 && (
+          <section className={`pv__show${shots.length === 3 ? " pv__show--mix" : ""}${th.frame ? " pv__show--framed" : ""}`}>
+            {shots.map((u, i) => (
+              <Shot key={u} src={u} alt={`${p.title} ${i + 1}`} n={i + 1} total={showTotal} plain />
+            ))}
+          </section>
+        )}
+
+        {p.video_url && (
+          <section className="pv__video">
+            <p className="pd__vhead">Project walkthrough</p>
+            <Video url={p.video_url} cover={pics[0]} title={p.title} />
+          </section>
+        )}
+
+        {(objectives.length > 0 || deliverables.length > 0) && (
+          <section className="pd__more">
+            {objectives.length > 0 && (
+              <div>
+                <Stair as="h2">Objectives<sup>({String(Math.min(4, objectives.length)).padStart(2, "0")})</sup></Stair>
+                <ol>{objectives.slice(0, 4).map((t, i) => (<Stair as="li" key={i} delay={(i % 3) * 70}>{t}</Stair>))}</ol>
+              </div>
+            )}
+            {deliverables.length > 0 && (
+              <div>
+                <Stair as="h2">Deliverables<sup>({String(Math.min(4, deliverables.length)).padStart(2, "0")})</sup></Stair>
+                <ol>{deliverables.slice(0, 4).map((t, i) => (<Stair as="li" key={i} delay={(i % 3) * 70}>{t}</Stair>))}</ol>
+              </div>
+            )}
+          </section>
+        )}
+
+        {next && (
+          <Link to={`/projects/${next.id}`} className="pd__next">
+            <small>Next project →</small>
+            <b>{next.title}</b>
+          </Link>
+        )}
+        <Footer />
+      </main>
+      </>
+    );
+  }
 
   return (
     <>
@@ -219,30 +307,41 @@ export default function ProjectDetail() {
               <Video url={p.video_url} cover={p.thumbnail_url} title={p.title} />
               <span className="pd__count">{pad(3 + xs.length)} / {pad(total)}</span>
             </Stair>
+            {has && (
             <Stair className="pd__live" duration={1300}>
-              <small>{pad(total)} / {pad(total)}</small>
-              <h2>Want to see it live?</h2>
-              <a href={has ? p.project_url : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!has}>
-                {has ? host(p.project_url) : "Not online yet"} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </a>
-            </Stair>
+                <small>{pad(total)} / {pad(total)}</small>
+                <h2>Want to see it live?</h2>
+                <a href={has ? p.project_url : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!has}>
+                  {has ? host(p.project_url) : "Not online yet"} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+              </Stair>
+            )}
           </div>
         ) : (
         <div className="pd__media">
           <div className="pd__shot pd__shot--cover">
             {pics[0] && <img src={pics[0]} alt={p.title} draggable="false" />}
-            <span className="pd__count">01 / {String(pics.length).padStart(2, "0")}</span>
-            {pics.length > 1 && <span className="pd__scroll">Scroll<i /></span>}
+            <span className="pd__count">01 / {String(pics.length + xs.length).padStart(2, "0")}</span>
+            {pics.length + xs.length > 1 && <span className="pd__scroll">Scroll<i /></span>}
           </div>
           <div className="pd__gal">
             {pics.slice(1).map((u, i) => (
-              <Shot key={u} src={u} alt={`${p.title} ${i + 2}`} n={i + 2} total={pics.length} />
+              <Shot key={u} src={u} alt={`${p.title} ${i + 2}`} n={i + 2} total={pics.length + xs.length} />
             ))}
           </div>
-          <Stair className="pd__vwrap" duration={1300}>
-            <p className="pd__vhead">Project walkthrough</p>
-            <Video url={p.video_url} cover={pics[0]} title={p.title} />
-          </Stair>
+          {p.video_url && (
+            <Stair className="pd__vwrap" duration={1300}>
+              <p className="pd__vhead">Project walkthrough</p>
+              <Video url={p.video_url} cover={pics[0]} title={p.title} />
+            </Stair>
+          )}
+          {xs.length > 0 && (
+            <div className="pd__gal">
+              {xs.map((x, i) => (
+                <Shot key={x.image} src={x.image} alt={`${p.title} ${x.title || i + 1}`} n={pics.length + i + 1} total={pics.length + xs.length} plain />
+              ))}
+            </div>
+          )}
         </div>
         )}
 
@@ -274,10 +373,10 @@ export default function ProjectDetail() {
               {deliverables.length > 0 && (<div><h3>Deliverables</h3><ul>{deliverables.slice(0, 3).map((t, i) => (<li key={i}>{t}</li>))}</ul></div>)}
             </div>
           ) : null}
-          {Array.isArray(p.extras) && p.extras.length > 0 && (
+          {Array.isArray(p.extras) && p.extras.some((x) => x && x.title) && (
             <div className="pd__extras">
               <h3>Also part of this project</h3>
-              {p.extras.map((x, i) => (
+              {p.extras.filter((x) => x && x.title).map((x, i) => (
                 <div className="pd__extra" key={i}>
                   <b>{String(i + 1).padStart(2, "0")}</b>
                   <div><strong>{x.title}</strong><span>{x.text}</span></div>
@@ -285,10 +384,12 @@ export default function ProjectDetail() {
               ))}
             </div>
           )}
+          {has && (
           <a className="pd__cta" href={has ? p.project_url : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!has}>
-            <span>{has ? "Visit live website" : "No live website"}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </a>
+              <span>{has ? "Visit live website" : "No live website"}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a>
+          )}
         </aside>
       </div>
 
