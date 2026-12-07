@@ -1,0 +1,16 @@
+/* same thin-stroke boxes as the FAQ rows (the list wrapper comes from FaqList.css) */
+.pvl__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; border: 1px solid rgba(255, 255, 255, 0.4); transition: border-color 0.4s ease; }
+.pvl__item:hover { border-color: var(--lime); }
+.pvl__head { display: flex; align-items: center; gap: clamp(0.9rem, 2vw, 1.6rem); padding: clamp(1rem, 2.4vh, 1.5rem) clamp(1rem, 2vw, 1.5rem); }
+.pvl__ico { flex: none; width: 2rem; height: 2rem; color: var(--lime); }
+.pvl__ico svg { display: block; width: 100%; height: 100%; }
+.pvl__title { font: 400 clamp(1.1rem, 1.6vw, 1.4rem)/1.3 "Oswald", "Arial Narrow", Impact, sans-serif; letter-spacing: 0.01em; }
+.pvl__text { align-self: stretch; display: flex; align-items: center; margin: 1rem 0; padding: 0 clamp(1rem, 2vw, 1.5rem); border-left: 1px solid rgba(255, 255, 255, 0.4); font-weight: 300; font-size: clamp(0.88rem, 1.05vw, 1rem); line-height: 1.7; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 700px) {
+  .pvl__item { grid-template-columns: minmax(0, 1fr); }
+  .pvl__text { border-left: 0; margin: 0; padding: 0 1rem 1.2rem 1rem; }
+  .pvl__head { padding-bottom: 0.7rem; }
+}
+/* two lines like the design: "Privacy &" / "Policy" */
+.fh .fh__title.pv__title { font-size: clamp(3rem, 7.4vw, 6.6rem); }
+@media (max-width: 700px) { .fh .fh__title.pv__title { font-size: clamp(3rem, 15vw, 5rem); } }

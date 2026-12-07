@@ -17,6 +17,7 @@ const PAGES = [
   { label: "Gallery", to: "/gallery" },
   { label: "Hire me", to: "/hire" },
   { label: "FAQ", to: "/faq" },
+  { label: "Privacy", to: "/privacy" },
   { label: "Contact", to: "/contact" },
 ];
 
