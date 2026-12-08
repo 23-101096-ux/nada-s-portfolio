@@ -9,26 +9,10 @@ import Skills from "./pages/Skills";
 import Gallery from "./pages/Gallery";
 import Hire from "./pages/Hire";
 import Faq from "./pages/Faq";
+import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
 import Thanks from "./pages/Thanks";
 import ProjectDetailPage from "./pages/ProjectDetail";
-
-// pages that are not built yet
-const Soon = ({ name }) => (
-  <main
-    style={{
-      minHeight: "100vh",
-      display: "grid",
-      placeItems: "center",
-      background: "#000",
-      color: "#fff",
-      fontFamily: "'Jost', 'Helvetica Neue', Arial, sans-serif",
-      letterSpacing: "0.2em",
-    }}
-  >
-    {name} — coming soon
-  </main>
-);
 
 function Routing() {
   return (
@@ -47,7 +31,7 @@ function Routing() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/hire" element={<Hire />} />
         <Route path="/thanks" element={<Thanks />} />
-        <Route path="*" element={<Soon name="404" />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

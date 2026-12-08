@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Jost:wght@200;300;400&display=swap");
+
+.nf {
+  --lime: #d6ff32;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 100vh; min-height: 100svh; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 5rem 1.2rem 3rem; background: #000; color: #fff; text-align: center; overflow-x: clip;
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+}
+.nf *, .nf *::before, .nf *::after { box-sizing: border-box; }
+.nf__dots { position: relative; width: min(1500px, 100%); height: clamp(13rem, 50vh, 32rem); }
+.nf__dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nf__label { margin: clamp(1.5rem, 5vh, 3rem) 0 0; font: 300 0.8rem/1 "Oswald", "Arial Narrow", sans-serif; letter-spacing: 0.55em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); padding-left: 0.55em; }
+.nf__text { margin: 1.2rem 0 0; font-weight: 300; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.6; color: rgba(255, 255, 255, 0.92); }
+.nf__btn {
+  margin-top: 2rem; display: inline-flex; align-items: center; gap: 2.2rem; padding: 0.8rem 1.3rem 0.8rem 1.7rem;
+  border: 1px solid rgba(214, 255, 50, 0.6); border-radius: 999px; color: #fff; text-decoration: none; font-weight: 300; font-size: 0.95rem;
+  transition: background 0.45s var(--ease), color 0.3s ease, border-color 0.3s ease;
+}
+.nf__btn svg { width: 1rem; height: 1rem; transition: transform 0.45s var(--ease); }
+.nf__btn:hover, .nf__btn:focus-visible { background: var(--lime); border-color: var(--lime); color: #000; outline: none; }
+.nf__btn:hover svg, .nf__btn:focus-visible svg { transform: translate(2px, -2px); }
+.nf__label, .nf__text, .nf__btn { opacity: 0; animation: nf-in 1.1s var(--ease) forwards; }
+.nf__label { animation-delay: 0.9s; } .nf__text { animation-delay: 1.1s; } .nf__btn { animation-delay: 1.3s; }
+@keyframes nf-in { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nf__label, .nf__text, .nf__btn { animation: none; opacity: 1; } }

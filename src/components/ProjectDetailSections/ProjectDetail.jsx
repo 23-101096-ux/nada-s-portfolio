@@ -123,6 +123,38 @@ export default function ProjectDetail() {
     return () => clearTimeout(t);
   }, [p, plDone]);
 
+  /* scroll animation (like the reference): the pictures bend away like a barrel as they leave the middle of the screen.
+     Only transform + opacity are touched. Change MAX to bend more/less, or set it to 0 to switch it off. */
+  useEffect(() => {
+    if (!p || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const MAX = window.innerWidth < 900 ? 12 : 24;
+    const SEL = ".pd__media .pd__shot--cover, .pd__media .pd__gal > *, .pd__media .pd__vwrap, .pd__media .pd__xshot, .pd__media .pd__vrect, .pd__media .pd__duo, .pv__show > *";
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      const vh = window.innerHeight, vc = vh / 2;
+      document.querySelectorAll(SEL).forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
+        const raw = ((r.top + r.bottom) / 2 - vc) / (vh * 0.9);
+        const b = Math.max(-1, Math.min(1, raw));
+        const m = Math.pow(Math.abs(b), 1.4);
+        el.style.transformOrigin = b < 0 ? "50% 100%" : "50% 0%";
+        el.style.transform = `perspective(1100px) rotateX(${(-Math.sign(b) * m * MAX).toFixed(2)}deg) scale(${(1 - m * 0.07).toFixed(4)})`;
+        el.style.opacity = (1 - m * 0.45).toFixed(3);
+      });
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    const t = setTimeout(on, 400);
+    on();
+    return () => {
+      window.removeEventListener("scroll", on); window.removeEventListener("resize", on); clearTimeout(t); cancelAnimationFrame(raf);
+      document.querySelectorAll(SEL).forEach((el) => { el.style.transform = ""; el.style.opacity = ""; el.style.transformOrigin = ""; });
+    };
+  }, [p, plDone, id]);
+
   const pl = usePl ? (
     <Preloader key={id} minTime={3400} ready={p !== null && (!p || !p.model_url || r3)} onDone={() => setPlDone(true)} />
   ) : null;
