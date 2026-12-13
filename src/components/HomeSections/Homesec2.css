@@ -134,16 +134,24 @@
   .sec2__stage {
     height: 100vh;
     height: 100svh;
+    /* title and badge sit together in the middle (no big gap between them) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.8rem, 5vh, 3rem);
   }
   .sec2__title {
     line-height: 1.15;
   }
   .sec2__cta {
     --size: clamp(104px, 28vw, 130px);
+    position: relative;
     right: auto;
-    left: 50%;
-    margin-left: calc(var(--size) / -2);
-    bottom: clamp(1.5rem, 6vh, 3rem);
+    left: auto;
+    bottom: auto;
+    margin: 0;
+    flex: none;
   }
 }
 /* short windows (landscape phones) */
