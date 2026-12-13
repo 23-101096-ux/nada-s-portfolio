@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { LAND } from "./GlobeData";
 import "./Contact.css";
+import { CONTACT } from "../../contact";
 
 /*
   CONTACT PAGE
@@ -460,6 +461,10 @@ export default function Contact({ email = "yassernada46@gmail.com", arabic = "ل
               {(status === "idle" || status === "sending") && (
                 <>
                   or write to <a href={`mailto:${email}`}>{email}</a>
+                  {" · "}
+                  <a href={CONTACT.tel}>call</a>
+                  {" · "}
+                  <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
                 </>
               )}
             </p>

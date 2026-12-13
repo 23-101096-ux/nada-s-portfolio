@@ -185,6 +185,8 @@ i.pc__shadow {
 }
 @media (max-width: 700px) {
   .pc { --cw: 38vw; --gap: calc(var(--cw) * 0.14); justify-content: flex-start; padding-top: 19vh; }
+  /* phones: the section is only as tall as the title + carousel + hint (no empty full-screen space) */
+  .pc { min-height: 0; padding-bottom: 5.5rem; }
   .pc__ar { font-size: clamp(3rem, 15vw, 4.2rem); }
   .pc__scene { perspective: 1500px; }
   .pc__floor { width: 96vw; top: calc(50% + var(--ch) * 0.42 - 96vw / 12); }

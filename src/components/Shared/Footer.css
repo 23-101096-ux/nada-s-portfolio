@@ -148,6 +148,34 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
+.ft__reach {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+.ft__ico {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.4s var(--ease);
+}
+.ft__ico svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.ft__ico:hover,
+.ft__ico:focus-visible {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #000;
+  transform: translateY(-3px);
+}
+
 .ft__btn {
   position: relative;
   display: inline-flex;

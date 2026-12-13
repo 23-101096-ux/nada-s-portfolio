@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
+import { CONTACT } from "../../contact";
 
 /* The background picture: drop your image in src/assets and name it
    footer.png (or .jpg / .jpeg / .webp / .avif) - it is picked up automatically.
@@ -149,6 +150,18 @@ export default function Footer({
           </p>
           <p className="ft__en">{nameEn}</p>
           <p className="ft__role">{role}</p>
+          <div className="ft__reach">
+            <a className="ft__ico" href={CONTACT.tel} aria-label={`Call ${CONTACT.phoneShow}`} title={`Call ${CONTACT.phoneShow}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+              </svg>
+            </a>
+            <a className="ft__ico" href={CONTACT.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.1.82.83-3.03-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.7 7.6c-.2 0-.5.07-.75.35-.25.28-.98.96-.98 2.34s1 2.7 1.14 2.9c.14.18 1.96 3.1 4.84 4.2 2.4.94 2.88.75 3.4.7.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.54-.33-.28-.14-1.68-.83-1.94-.92-.26-.1-.45-.14-.64.14-.19.28-.73.92-.9 1.11-.16.19-.33.21-.61.07-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.41-1.68-1.58-1.96-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.16.19-.28.28-.47.1-.19.05-.35-.02-.5-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49z" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <Link className="ft__btn" to={contactTo}>
