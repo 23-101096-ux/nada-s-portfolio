@@ -338,6 +338,11 @@
 /* ---------- phones ---------- */
 @media (max-width: 560px) {
   .cat {
+    /* on a phone the section only needs the room its content takes (no full-screen empty space) */
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 2.2rem;
+    padding-bottom: 2.2rem;
     --title-fs: clamp(2.6rem, 14vw, 4rem);
     --ratio: 1.15;
     --spread: 0.55;

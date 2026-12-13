@@ -178,7 +178,7 @@
   .as4__title { font-size: clamp(1.25rem, 6vw, 1.6rem); }
   .as4__text { font-size: 0.92rem; }
   .as4__actions { flex-direction: column; margin-top: 2rem; }
-  .as4__btn { width: 100%; padding-block: 1.05rem; }
+  .as4__btn { box-sizing: border-box; width: 100%; padding-block: 1.05rem; }
 }
 
 @media (hover: none) {

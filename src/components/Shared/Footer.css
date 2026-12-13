@@ -264,6 +264,7 @@
     letter-spacing: 0.05em;
   }
   .ft__btn {
+    box-sizing: border-box;
     width: 100%;
     justify-content: center;
   }

@@ -133,9 +133,14 @@
       calc((100vh - var(--top) - (var(--n) - 1) * var(--step) - 6rem) * var(--ratio))
     );
     padding-top: 6vh;
+    padding-bottom: 6vh;
+  }
+  /* tighter empty space between the cards and after the stack on phones */
+  .sec3__stack::after {
+    height: 20vh;
   }
   .sec3__card + .sec3__card {
-    margin-top: 12vh;
+    margin-top: 6vh;
   }
   .sec3__card {
     border-radius: 6px 6px 0 0;

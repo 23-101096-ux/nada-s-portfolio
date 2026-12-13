@@ -1,0 +1,9 @@
+/* Phones and tablets only (1024px and below): the page had the browser's default 8px white frame
+   around it. Desktop (wider than 1024px) is intentionally left exactly as it was. */
+@media (max-width: 1024px) {
+  html,
+  body {
+    margin: 0;
+    background: #000;
+  }
+}
