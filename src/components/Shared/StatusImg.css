@@ -1,0 +1,14 @@
+/* the little "Loading…" note shown on top of a picture that has not arrived yet */
+.imgnote {
+  position: absolute; left: 50%; top: 50%; z-index: 3;
+  transform: translate(-50%, -50%);
+  max-width: 90%; text-align: center; pointer-events: none;
+  font: 500 0.68rem/1.4 "Oswald", "Jost", sans-serif;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  animation: imgnote-pulse 1.4s ease-in-out infinite;
+}
+.imgnote--bad { animation: none; color: rgba(255, 255, 255, 0.55); }
+@keyframes imgnote-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .imgnote { animation: none; } }

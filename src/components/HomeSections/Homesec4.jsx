@@ -237,6 +237,8 @@ export default function HomeSec4({ title = "CATEGORIES" }) {
         {title}
       </h2>
 
+      {status === "loading" && <p className="cat__msg" role="status" aria-live="polite">Loading categories…</p>}
+
       {status === "error" && (
         <p className="cat__msg">Couldn&apos;t load the categories. Please try again later.</p>
       )}

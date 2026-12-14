@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import StatusImg from "../Shared/StatusImg";
 import { Link, useParams } from "react-router-dom";
 import { supabase } from "../../supabaseClient";
 import Stair from "../FaqSections/Stair";
@@ -48,7 +49,7 @@ function Shot({ src, alt, n, total, plain }) {
   return (
     <Stair className={`pd__shot${plain ? " pd__shot--plain" : ""}`} duration={1300}>
       <div ref={wrap} style={{ overflow: "hidden" }}>
-        <img ref={img} src={src} alt={alt} loading="lazy" draggable="false" />
+        <StatusImg imgRef={img} src={src} alt={alt} loading="lazy" draggable="false" />
       </div>
       <span className="pd__count">{String(n).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
     </Stair>
@@ -314,22 +315,22 @@ export default function ProjectDetail() {
                   ))}
                 </div>
                 <div className="pd__pscroll" key={pg}>
-                  <figure className="pd__fig pd__fig--wire"><img src={wires[pg]} alt={`${p.title} wireframe`} draggable="false" /><figcaption>Wireframe</figcaption></figure>
-                  <figure className="pd__fig"><img src={designs[pg]} alt={`${p.title} final design`} draggable="false" /><figcaption>Final design</figcaption></figure>
+                  <figure className="pd__fig pd__fig--wire"><StatusImg src={wires[pg]} alt={`${p.title} wireframe`} draggable="false" /><figcaption>Wireframe</figcaption></figure>
+                  <figure className="pd__fig"><StatusImg src={designs[pg]} alt={`${p.title} final design`} draggable="false" /><figcaption>Final design</figcaption></figure>
                 </div>
                 <span className="pd__phint">Scroll inside ↕</span>
                 <span className="pd__count">02 / {pad(total)}</span>
               </Stair>
             ) : (
             <Stair className="pd__duo" duration={1400} style={{ aspectRatio: mr || 1.5 }}>
-              <figure className="pd__fig pd__fig--wire"><img src={pair[0]} alt={`${p.title} wireframe`} draggable="false" /><figcaption>Wireframe</figcaption></figure>
-              <figure className="pd__fig"><img src={pair[1]} alt={`${p.title} final design`} draggable="false" /><figcaption>Final design</figcaption></figure>
+              <figure className="pd__fig pd__fig--wire"><StatusImg src={pair[0]} alt={`${p.title} wireframe`} draggable="false" /><figcaption>Wireframe</figcaption></figure>
+              <figure className="pd__fig"><StatusImg src={pair[1]} alt={`${p.title} final design`} draggable="false" /><figcaption>Final design</figcaption></figure>
               <span className="pd__count">02 / {pad(total)}</span>
             </Stair>
             )}
             {xs.map((x, i) => (
               <Stair className="pd__xshot" key={x.image} duration={1400}>
-                <img src={x.image} alt={`${p.title} ${x.title}`} loading="lazy" draggable="false" />
+                <StatusImg src={x.image} alt={`${p.title} ${x.title}`} loading="lazy" draggable="false" />
                 <span className="pd__xtag">{x.title}</span>
                 <span className="pd__count">{pad(3 + i)} / {pad(total)}</span>
               </Stair>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import StatusImg from "../Shared/StatusImg";
 import { Link } from "react-router-dom";
 import { supabase } from "../../supabaseClient";
 import "./ProjectsGrid.css";
@@ -97,7 +98,7 @@ function Card({ p, i }) {
       draggable="false"
     >
       <span className="pg__media">
-        <img
+        <StatusImg
           src={p.thumbnail_url}
           alt={p.title}
           loading="lazy"

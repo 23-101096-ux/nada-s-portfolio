@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../../supabaseClient";
+import StatusImg from "../Shared/StatusImg";
 import "./ProjectsStack.css";
 
 /*
@@ -200,7 +201,7 @@ export default function ProjectsStack({
               aria-label={`${viewLabel} ${p.title}`}
               draggable="false"
             >
-              <img src={p.thumbnail_url} alt={p.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" draggable="false" />
+              <StatusImg src={p.thumbnail_url} alt={p.title} loading={i < 2 ? "eager" : "lazy"} decoding="async" draggable="false" />
             </a>
 
             <div className="ps__info">
