@@ -15,6 +15,10 @@
     transition: clip-path 1.2s var(--ease);
   }
   .pl--out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+  /* the short version (opening a project from inside the site) */
+  .pl.pl--fast { transition-duration: 0.45s; }
+  .pl.pl--fast .pl__center { transition-duration: 0.25s, 0.25s; }
+  .pl.pl--fast .pl__foot { transition-duration: 0.2s; }
   
   .pl__center {
     display: grid;

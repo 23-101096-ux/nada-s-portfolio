@@ -2,7 +2,7 @@ import { useRef } from "react";
 import "./Hero1.css";
 import ParticlePortrait from "./ParticlePortrait";
 
-import portrait from "../../assets/nada.png";
+import portrait from "../../assets/nada.webp";
 
 const TITLE = "PORTFOLIO".split("");
 

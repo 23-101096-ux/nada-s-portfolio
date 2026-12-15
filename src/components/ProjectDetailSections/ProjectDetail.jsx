@@ -157,7 +157,7 @@ export default function ProjectDetail() {
   }, [p, plDone, id]);
 
   const pl = usePl ? (
-    <Preloader key={id} minTime={3400} ready={p !== null && (!p || !p.model_url || r3)} onDone={() => setPlDone(true)} />
+    <Preloader key={id} fast ready={p !== null && (!p || !p.model_url || r3)} onDone={() => setPlDone(true)} />
   ) : null;
 
   if (p === null) return <>{pl}<main className="pd" /></>;

@@ -1,4 +1,4 @@
-import monitor from "../../assets/faq-monitor.png";
+import monitor from "../../assets/faq-monitor.webp";
 import Stair from "./Stair";
 import "./FaqHero.css";
 

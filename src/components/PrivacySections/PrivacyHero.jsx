@@ -1,4 +1,4 @@
-import lock from "../../assets/privacy-lock.png";
+import lock from "../../assets/privacy-lock.webp";
 import Stair from "../FaqSections/Stair";
 import "../FaqSections/FaqHero.css";
 

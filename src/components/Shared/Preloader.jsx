@@ -35,7 +35,9 @@ const TIMING = [
   [2.3, 0.8],
 ];
 
-export default function Preloader({ minTime = 4200, once = false, onDone, ready }) {
+export default function Preloader({ fast = false, minTime = fast ? 800 : 4200, once = false, onDone, ready }) {
+  // fast = the short version used when you open a project from inside the site (the long one only plays when the site first opens)
+  const K = fast ? 0.25 : 1;
   const [skip] = useState(() => {
     if (!once) return false;
     try {
@@ -83,7 +85,7 @@ export default function Preloader({ minTime = 4200, once = false, onDone, ready 
       if (p >= 1 && isLoaded && !finished) {
         finished = true;
         setCount(100);
-        setTimeout(() => setPhase("leave"), 350);
+        setTimeout(() => setPhase("leave"), fast ? 100 : 350);
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -95,7 +97,7 @@ export default function Preloader({ minTime = 4200, once = false, onDone, ready 
   // leave → curtain → remove
   useEffect(() => {
     if (phase === "leave") {
-      const t = setTimeout(() => setPhase("out"), 650);
+      const t = setTimeout(() => setPhase("out"), fast ? 200 : 650);
       return () => clearTimeout(t);
     }
     if (phase === "out") {
@@ -105,7 +107,7 @@ export default function Preloader({ minTime = 4200, once = false, onDone, ready 
           sessionStorage.setItem("pl-done", "1");
         } catch (e) {}
         onDone && onDone();
-      }, 1300);
+      }, fast ? 450 : 1300);
       return () => clearTimeout(t);
     }
   }, [phase, onDone]);
@@ -121,7 +123,7 @@ export default function Preloader({ minTime = 4200, once = false, onDone, ready 
   if (phase === "gone") return null;
 
   return (
-    <div className={`pl pl--${phase}`} role="status" aria-label="Loading">
+    <div className={`pl pl--${phase}${fast ? " pl--fast" : ""}`} role="status" aria-label="Loading">
       <div className="pl__center">
         <svg className="pl__logo" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           <defs>
@@ -133,7 +135,8 @@ export default function Preloader({ minTime = 4200, once = false, onDone, ready 
           </defs>
 
           {SHAPES.map((d, i) => {
-            const [delay, dur] = TIMING[i] || [0.2 + i * 0.5, 1];
+            const [delay0, dur0] = TIMING[i] || [0.2 + i * 0.5, 1];
+            const delay = +(delay0 * K).toFixed(3), dur = +(dur0 * K).toFixed(3);
             const style = { "--delay": `${delay}s`, "--dur": `${dur}s` };
             return (
               <g key={i} style={style}>

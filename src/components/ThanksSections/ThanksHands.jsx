@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import handshake from "../../assets/handshake.png";
+import handshake from "../../assets/handshake.webp";
 import "./ThanksHands.css";
 
 /*
