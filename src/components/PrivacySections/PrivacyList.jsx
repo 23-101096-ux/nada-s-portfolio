@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../../supabaseClient";
 import Stair from "../FaqSections/Stair";
 import "./PrivacyList.css";
 
@@ -5,7 +7,7 @@ const ico = (d) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 );
 
-/* one row per topic: icon, title, text. Edit the texts here. */
+/* shown first / if Supabase can't be reached. The real list comes from the table  privacy  (edit it in the dashboard: Privacy & Policy). */
 const ITEMS = [
   { title: "Information I Collect", text: "I may collect basic information you provide, such as your name, email, and messages through the contact form.",
     icon: ico(<><circle cx="12" cy="8" r="3.6" /><path d="M5 20c0-3 3-5 7-5s7 2 7 5z" /></>) },
@@ -20,13 +22,25 @@ const ITEMS = [
 ];
 
 export default function PrivacyList() {
+  const [items, setItems] = useState(ITEMS);
+  useEffect(() => {
+    let off = false;
+    supabase.from("privacy").select("id,img,term,description,is_visible,order").eq("is_visible", true).order("order", { ascending: true }).then(({ data, error }) => {
+      if (off || error || !data || !data.length) return;
+      setItems(data.filter((d) => d.term && d.description).map((d, i) => ({
+        title: d.term.trim(), text: d.description.trim(), img: d.img, icon: ITEMS[i % ITEMS.length].icon, key: d.id,
+      })));
+    });
+    return () => { off = true; };
+  }, []);
+
   return (
     <section className="fl pv">
       <ul className="fl__list">
-        {ITEMS.map((it, i) => (
-          <Stair as="li" className="pvl__item" delay={Math.min(i, 7) * 110} key={it.title}>
+        {items.map((it, i) => (
+          <Stair as="li" className="pvl__item" delay={Math.min(i, 7) * 110} key={it.key || it.title}>
             <div className="pvl__head">
-              <span className="pvl__ico">{it.icon}</span>
+              <span className="pvl__ico"><Icon it={it} /></span>
               <h2 className="pvl__title">{it.title}</h2>
             </div>
             <p className="pvl__text">{it.text}</p>
@@ -35,4 +49,11 @@ export default function PrivacyList() {
       </ul>
     </section>
   );
+}
+
+/* an icon you upload in the dashboard replaces the built-in lime icon; the original default icons (privacyicon1-5.svg) keep the built-in look */
+function Icon({ it }) {
+  const [bad, setBad] = useState(false);
+  if (it.img && !bad && !/privacyicon\d\.svg/i.test(it.img)) return <img src={it.img} alt="" onError={() => setBad(true)} style={{ display: "block", width: "100%", height: "100%", objectFit: "contain" }} />;
+  return it.icon;
 }

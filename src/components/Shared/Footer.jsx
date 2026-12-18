@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
-import { CONTACT } from "../../contact";
+import useSiteLinks from "../../useSiteLinks";
 
 /* The background picture: drop your image in src/assets and name it
    footer.png (or .jpg / .jpeg / .webp / .avif) - it is picked up automatically.
@@ -27,6 +27,7 @@ export default function Footer({
   nameAr = "ندى أبوالنجا",
   role = "UI/UX Designer & creative developer",
 }) {
+  const CONTACT = useSiteLinks();
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
 

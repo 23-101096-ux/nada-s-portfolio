@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { LAND } from "./GlobeData";
 import "./Contact.css";
-import { CONTACT } from "../../contact";
+import useSiteLinks from "../../useSiteLinks";
 
 /*
   CONTACT PAGE
@@ -349,7 +349,9 @@ const FIELDS = [
 ];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export default function Contact({ email = "yassernada46@gmail.com", arabic = "للتواصل" }) {
+export default function Contact({ email: emailProp = "yassernada46@gmail.com", arabic = "للتواصل" }) {
+  const CONTACT = useSiteLinks();
+  const email = CONTACT.email || emailProp;
   const [vals, setVals] = useState({ name: "", email: "", subject: "", message: "", website: "" });
   const [errs, setErrs] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error

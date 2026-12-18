@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useSiteLinks from "../../useSiteLinks";
 import "./AboutSec5.css";
 
 /*
@@ -43,7 +44,7 @@ const AR_PATH = "M1772 -471Q1698 -506 1606 -588L1503 -469Q1376 -500 1323 -602Q14
 
 export default function AboutSec5({
   lines = LINES,
-  socials = SOCIALS,
+  socials: socialsProp = SOCIALS,
   id = "about-statement",
   skillsTo = "/skills", //        page you reach after holding the lime half-circle
   skillsLabel = "Hold for my skills",
@@ -51,6 +52,8 @@ export default function AboutSec5({
   floodTextEn = "SKILLS", //     big English word; the Arabic sits under its right end
   holdMs = 1500, //               how long you have to hold
 }) {
+  const L = useSiteLinks();
+  const socials = socialsProp.map((s) => ({ ...s, href: L[s.name.toLowerCase()] || s.href }));
   const ref = useRef(null);
   const goRef = useRef(null);
   const [seen, setSeen] = useState(false);
